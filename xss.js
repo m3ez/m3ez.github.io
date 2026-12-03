@@ -25,9 +25,16 @@
   showProof();
   page.setTimeout(showProof, 2000);
 
-  if (window.location.origin === 'http://127.0.0.1:5041' &&
+  if (window.location.protocol === 'http:' &&
+      window.location.hostname === '127.0.0.1' &&
       new URLSearchParams(window.location.search).has('loader') &&
       !document.querySelector('script[src*="/commonResources/playerLoader/Player.Loader."]')) {
+    if (!window.location.href.includes('Player.Loader.')) {
+      const beforeHash = window.location.href.split('#', 1)[0];
+      const separator = window.location.search ? '&' : '?';
+      window.history.replaceState(window.history.state, '',
+        beforeHash + separator + 'm3ezBootstrap=Player.Loader.' + window.location.hash);
+    }
     const player = document.createElement('script');
     player.src = '/commonResources/playerLoader/Player.Loader.521a6e1adc0169d7.js';
     document.head.append(player);
