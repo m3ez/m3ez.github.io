@@ -25,9 +25,7 @@
   showProof();
   page.setTimeout(showProof, 2000);
 
-  if (window.location.protocol === 'http:' &&
-      window.location.hostname === '127.0.0.1' &&
-      new URLSearchParams(window.location.search).has('loader') &&
+  if (new URLSearchParams(window.location.search).has('loader') &&
       !document.querySelector('script[src*="/commonResources/playerLoader/Player.Loader."]')) {
     if (!window.location.href.includes('Player.Loader.')) {
       const beforeHash = window.location.href.split('#', 1)[0];
