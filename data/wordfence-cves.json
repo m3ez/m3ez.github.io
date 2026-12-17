@@ -238,6 +238,19 @@
       "shortTitle": "Authenticated (Subscriber+) Arbitrary Plugin Installation via 'file_url' Parameter"
     },
     {
+      "id": "CVE-2026-89433",
+      "title": "Dokan Pro <= 5.3.5 - Authenticated (Subscriber+) PHP Object Injection via 'meta_data' REST API Parameter",
+      "cvss": 8.8,
+      "href": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2363cff0-fe75-40eb-ab71-f4fde36a6071?source=api-prod",
+      "severity": "High",
+      "class": "Object injection",
+      "authContext": "Subscriber+",
+      "unauthenticated": false,
+      "target": "Dokan Pro",
+      "year": 2026,
+      "shortTitle": "Authenticated (Subscriber+) PHP Object Injection via 'meta_data' REST API Parameter"
+    },
+    {
       "id": "CVE-2026-89413",
       "title": "Filter Gallery <= 1.1.4 - Missing Authorization to Authenticated (Subscriber+) Arbitrary Gallery Deletion via 'ufg_gallery_id' Parameter",
       "cvss": 8.1,
@@ -1214,9 +1227,9 @@
     }
   ],
   "stats": {
-    "total": 93,
+    "total": 94,
     "critical": 12,
-    "high": 42,
+    "high": 43,
     "unauthenticated": 49
   }
 }
