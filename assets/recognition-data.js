@@ -1,5 +1,5 @@
 export const RECOGNITION_YEARS = ['All', '2027', '2026', '2025', '2024', '2023', '2022', '2021', '2020'];
-export const RECOGNITION_FEATURED_LIMIT = 10;
+export const RECOGNITION_FEATURED_LIMIT = 11;
 
 const ZERO_DAY_QUEST_PROOF = 'https://www.linkedin.com/posts/supakiad-satuwan_msrc-zerodayquest-cybersecurity-activity-7439364259903541248-1gac';
 
@@ -17,6 +17,7 @@ export const recognitionItems = [
     year: '2026',
     dateLabel: 'July 2025 – June 2026',
     title: 'Special Mentions | MSRC Researcher Portal',
+    featured: true,
     organization: 'Microsoft Security',
     detail: 'Researcher recognition',
     href: 'https://msrc.microsoft.com/special-mention',

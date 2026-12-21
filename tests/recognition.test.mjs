@@ -16,11 +16,12 @@ test('recognition data covers approved achievements from 2020 through 2027', asy
   } = await import(dataUrl);
   assert.deepEqual(RECOGNITION_YEARS, ['All', '2027', '2026', '2025', '2024', '2023', '2022', '2021', '2020']);
   assert.equal(recognitionItems.length, 24);
-  assert.equal(RECOGNITION_FEATURED_LIMIT, 10);
+  assert.equal(RECOGNITION_FEATURED_LIMIT, 11);
 
   const featured = getFeaturedRecognition(recognitionItems);
-  assert.equal(featured.length, 10);
+  assert.equal(featured.length, 11);
   assert.deepEqual(featured.map((item) => item.title), [
+    'Special Mentions | MSRC Researcher Portal',
     'Special Mentions | MSRC Researcher Portal',
     'NCSA AI CTF 2026 Final Round · #9 Personal',
     'Microsoft Zero Day Quest 2026 · Invite-only Participant',
@@ -75,7 +76,8 @@ test('recognition data covers approved achievements from 2020 through 2027', asy
   ]);
   assert.ok(mentions.every((item) => item.href === 'https://msrc.microsoft.com/special-mention'));
   assert.deepEqual(filterRecognition(recognitionItems, '2027'), [mentions[0]]);
-  assert.equal(featured[0], mentions[0]);
+  assert.ok(filterRecognition(recognitionItems, '2026').includes(mentions[1]));
+  assert.deepEqual(featured.slice(0, 2), mentions);
   assert.ok(recognitionItems.some((item) => item.title === 'LLMail-Inject Challenge' && item.year === '2026'));
   assert.ok(recognitionItems.some((item) => item.title === '2023 MVR Volume Badge' && item.year === '2023'));
 });
