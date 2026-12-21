@@ -195,6 +195,7 @@ export const recognitionItems = [
     featured: true,
     organization: 'DEPA Thailand',
     detail: 'White Hat Hacking for Security',
+    href: 'https://www.posttoday.com/politics/633070',
   },
 ];
 

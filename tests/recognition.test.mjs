@@ -69,7 +69,8 @@ test('recognition data covers approved achievements from 2020 through 2027', asy
   assert.ok(recognitionItems.some((item) => item.title.includes('Thailand Cyber Top Talent 2022') && item.title.includes('Participant')));
   assert.ok(recognitionItems.some((item) => item.title.includes('Thailand Cyber Top Talent 2021') && item.title.includes('Participant')));
   assert.ok(recognitionItems.some((item) => item.title.includes('UTCC Cyber Security #2') && item.title.includes('Participant')));
-  assert.ok(recognitionItems.some((item) => item.title.includes('White Hat Hacking for Security') && item.title.includes('Winner')));
+  const whiteHat = featured.find((item) => item.title === 'White Hat Hacking for Security · Winner');
+  assert.equal(whiteHat?.href, 'https://www.posttoday.com/politics/633070');
   const mentions = recognitionItems.filter((item) => item.href === 'https://msrc.microsoft.com/special-mention');
   assert.deepEqual(mentions.map(({ year, dateLabel }) => [year, dateLabel]), [
     ['2027', 'July 2026 – June 2027'],
