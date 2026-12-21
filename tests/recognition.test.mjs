@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const dataUrl = new URL('../assets/recognition-data.js', import.meta.url);
 
-test('recognition data covers approved achievements from 2020 through 2026', async () => {
+test('recognition data covers approved achievements from 2020 through 2027', async () => {
   assert.equal(existsSync(dataUrl), true, 'assets/recognition-data.js must exist');
 
   const {
@@ -14,8 +14,8 @@ test('recognition data covers approved achievements from 2020 through 2026', asy
     filterRecognition,
     getFeaturedRecognition,
   } = await import(dataUrl);
-  assert.deepEqual(RECOGNITION_YEARS, ['All', '2026', '2025', '2024', '2023', '2022', '2021', '2020']);
-  assert.equal(recognitionItems.length, 23);
+  assert.deepEqual(RECOGNITION_YEARS, ['All', '2027', '2026', '2025', '2024', '2023', '2022', '2021', '2020']);
+  assert.equal(recognitionItems.length, 24);
   assert.equal(RECOGNITION_FEATURED_LIMIT, 10);
 
   const featured = getFeaturedRecognition(recognitionItems);
@@ -37,6 +37,7 @@ test('recognition data covers approved achievements from 2020 through 2026', asy
     RECOGNITION_YEARS.slice(1).map((year) => [year, recognitionItems.filter((item) => item.year === year).length]),
   );
   assert.deepEqual(counts, {
+    2027: 1,
     2026: 4,
     2025: 4,
     2024: 4,
@@ -46,7 +47,7 @@ test('recognition data covers approved achievements from 2020 through 2026', asy
     2020: 1,
   });
 
-  assert.equal(filterRecognition(recognitionItems, 'All').length, 23);
+  assert.equal(filterRecognition(recognitionItems, 'All').length, 24);
   assert.ok(filterRecognition(recognitionItems, '2026').every((item) => item.year === '2026'));
 
   const quests = recognitionItems.filter((item) => item.title.includes('Zero Day Quest'));
@@ -67,9 +68,14 @@ test('recognition data covers approved achievements from 2020 through 2026', asy
   assert.ok(recognitionItems.some((item) => item.title.includes('Thailand Cyber Top Talent 2021') && item.title.includes('Participant')));
   assert.ok(recognitionItems.some((item) => item.title.includes('UTCC Cyber Security #2') && item.title.includes('Participant')));
   assert.ok(recognitionItems.some((item) => item.title.includes('White Hat Hacking for Security') && item.title.includes('Winner')));
-  const specialMention = recognitionItems.find((item) => item.title === 'Special Mentions | MSRC Researcher Portal');
-  assert.equal(specialMention?.year, '2026');
-  assert.equal(specialMention?.dateLabel, 'July 2025 – June 2026');
+  const mentions = recognitionItems.filter((item) => item.title === 'Special Mentions | MSRC Researcher Portal');
+  assert.deepEqual(mentions.map(({ year, dateLabel }) => [year, dateLabel]), [
+    ['2027', 'July 2026 – June 2027'],
+    ['2026', 'July 2025 – June 2026'],
+  ]);
+  assert.ok(mentions.every((item) => item.href === 'https://msrc.microsoft.com/special-mention'));
+  assert.deepEqual(filterRecognition(recognitionItems, '2027'), [mentions[0]]);
+  assert.equal(featured[0], mentions[0]);
   assert.ok(recognitionItems.some((item) => item.title === 'LLMail-Inject Challenge' && item.year === '2026'));
   assert.ok(recognitionItems.some((item) => item.title === '2023 MVR Volume Badge' && item.year === '2023'));
 });
