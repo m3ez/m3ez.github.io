@@ -7,7 +7,7 @@ export const recognitionItems = [
   {
     year: '2027',
     dateLabel: 'July 2026 – June 2027',
-    title: 'Special Mentions | MSRC Researcher Portal',
+    title: '2027 Special Mentions | MSRC Researcher Portal',
     featured: true,
     organization: 'Microsoft Security',
     detail: 'Researcher recognition',
@@ -16,7 +16,7 @@ export const recognitionItems = [
   {
     year: '2026',
     dateLabel: 'July 2025 – June 2026',
-    title: 'Special Mentions | MSRC Researcher Portal',
+    title: '2026 Special Mentions | MSRC Researcher Portal',
     featured: true,
     organization: 'Microsoft Security',
     detail: 'Researcher recognition',

@@ -21,8 +21,8 @@ test('recognition data covers approved achievements from 2020 through 2027', asy
   const featured = getFeaturedRecognition(recognitionItems);
   assert.equal(featured.length, 11);
   assert.deepEqual(featured.map((item) => item.title), [
-    'Special Mentions | MSRC Researcher Portal',
-    'Special Mentions | MSRC Researcher Portal',
+    '2027 Special Mentions | MSRC Researcher Portal',
+    '2026 Special Mentions | MSRC Researcher Portal',
     'NCSA AI CTF 2026 Final Round · #9 Personal',
     'Microsoft Zero Day Quest 2026 · Invite-only Participant',
     'MSRC Most Valuable Researcher 2025 · #42',
@@ -69,12 +69,12 @@ test('recognition data covers approved achievements from 2020 through 2027', asy
   assert.ok(recognitionItems.some((item) => item.title.includes('Thailand Cyber Top Talent 2021') && item.title.includes('Participant')));
   assert.ok(recognitionItems.some((item) => item.title.includes('UTCC Cyber Security #2') && item.title.includes('Participant')));
   assert.ok(recognitionItems.some((item) => item.title.includes('White Hat Hacking for Security') && item.title.includes('Winner')));
-  const mentions = recognitionItems.filter((item) => item.title === 'Special Mentions | MSRC Researcher Portal');
+  const mentions = recognitionItems.filter((item) => item.href === 'https://msrc.microsoft.com/special-mention');
   assert.deepEqual(mentions.map(({ year, dateLabel }) => [year, dateLabel]), [
     ['2027', 'July 2026 – June 2027'],
     ['2026', 'July 2025 – June 2026'],
   ]);
-  assert.ok(mentions.every((item) => item.href === 'https://msrc.microsoft.com/special-mention'));
+  assert.ok(mentions.every((item) => item.title === `${item.year} Special Mentions | MSRC Researcher Portal`));
   assert.deepEqual(filterRecognition(recognitionItems, '2027'), [mentions[0]]);
   assert.ok(filterRecognition(recognitionItems, '2026').includes(mentions[1]));
   assert.deepEqual(featured.slice(0, 2), mentions);
