@@ -54,7 +54,8 @@ test('recognition data covers approved achievements from 2020 through 2027', asy
   const quests = recognitionItems.filter((item) => item.title.includes('Zero Day Quest'));
   assert.deepEqual(quests.map((item) => item.year), ['2026', '2025']);
 
-  assert.ok(recognitionItems.some((item) => item.title.includes('NCSA AI CTF 2026') && item.title.includes('#9 Personal')));
+  const aiCtf = featured.find((item) => item.title === 'NCSA AI CTF 2026 Final Round · #9 Personal');
+  assert.equal(aiCtf?.href, 'https://www.thnca.or.th/ncsa-ctf-tournament-thailand-2026/ncsa-ai-ctf-2026/');
   assert.ok(recognitionItems.some((item) => item.title.includes('Thailand Cyber Top Talent 2025') && item.title.includes('#6 Personal') && item.title.includes('#13 Team')));
   assert.ok(recognitionItems.some((item) => item.title.includes('Thailand Cyber Top Talent 2024') && item.title.includes('#10')));
   assert.ok(recognitionItems.some((item) => item.title.includes('MSRC Security Researcher 2024 Q3') && item.title.includes('#25')));

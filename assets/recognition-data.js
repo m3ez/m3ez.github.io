@@ -29,6 +29,7 @@ export const recognitionItems = [
     featured: true,
     organization: 'NCSA',
     detail: 'Final Round',
+    href: 'https://www.thnca.or.th/ncsa-ctf-tournament-thailand-2026/ncsa-ai-ctf-2026/',
   },
   {
     year: '2026',
