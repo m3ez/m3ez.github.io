@@ -4,6 +4,19 @@
   "profile": "https://www.wordfence.com/threat-intel/vulnerabilities/researchers/supakiad-s",
   "items": [
     {
+      "id": "CVE-2026-125407",
+      "title": "Tutor LMS Pro <= 4.2.4 - Authenticated (Subscriber+) SQL Injection via 'date' Parameter",
+      "cvss": 6.5,
+      "href": "https://www.wordfence.com/threat-intel/vulnerabilities/id/92a56de3-9d76-4319-ae19-f8c989bb9fe0?source=api-prod",
+      "severity": "Medium",
+      "class": "SQLi",
+      "authContext": "Subscriber+",
+      "unauthenticated": false,
+      "target": "Tutor LMS Pro",
+      "year": 2026,
+      "shortTitle": "Authenticated (Subscriber+) SQL Injection via 'date' Parameter"
+    },
+    {
       "id": "CVE-2026-125284",
       "title": "VikAppointments Services Booking Calendar <= 1.2.23 - Unauthenticated Arbitrary File Upload via File Custom Field via order.updatefields",
       "cvss": 9.8,
@@ -93,6 +106,19 @@
       "target": "BuddyForms",
       "year": 2026,
       "shortTitle": "Unauthenticated Privilege Escalation to Form-Type Confusion via 'bf_post_type' Parameter"
+    },
+    {
+      "id": "CVE-2026-104997",
+      "title": "Shopping Cart & eCommerce Store <= 6.0.1 - Unauthenticated Authentication Bypass to Account Takeover via User Sync Password Reset via EasyCart Registration Email Collision",
+      "cvss": 5.3,
+      "href": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9ddda3b8-fd9c-40c6-a5cb-b2d05a1dde84?source=api-prod",
+      "severity": "Medium",
+      "class": "Auth bypass",
+      "authContext": "Unauthenticated",
+      "unauthenticated": true,
+      "target": "Shopping Cart & eCommerce Store",
+      "year": 2026,
+      "shortTitle": "Unauthenticated Authentication Bypass to Account Takeover via User Sync Password Reset via EasyCart Registration Email Collision"
     },
     {
       "id": "CVE-2026-97645",
@@ -1227,9 +1253,9 @@
     }
   ],
   "stats": {
-    "total": 94,
+    "total": 96,
     "critical": 12,
     "high": 43,
-    "unauthenticated": 49
+    "unauthenticated": 50
   }
 }
